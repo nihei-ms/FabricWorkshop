@@ -25,6 +25,9 @@ param fabricCapacityName string = 'fabric${uniqueString(resourceGroup().id)}'
 @minLength(1)
 param fabricAdminMembers array
 
+@description('Principal ID (Object ID) of the user to assign Storage Blob Data Owner role on the storage account.')
+param userPrincipalId string
+
 @description('Optional resource tags.')
 param tags object = {}
 
@@ -71,6 +74,18 @@ resource fabricCapacity 'Microsoft.Fabric/capacities@2023-11-01' = {
     administration: {
       members: fabricAdminMembers
     }
+  }
+}
+
+var storageBlobDataOwnerRoleId = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
+
+resource storageBlobDataOwnerRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: storageAccount
+  name: guid(storageAccount.id, userPrincipalId, storageBlobDataOwnerRoleId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', storageBlobDataOwnerRoleId)
+    principalId: userPrincipalId
+    principalType: 'User'
   }
 }
 

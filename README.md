@@ -9,6 +9,8 @@ The end goal is to deliver **executive-ready Power BI reports** and **AI-enriche
 
 - Azure subscription
 - Fabric-enabled tenant
+- Regional Fabric Capacity
+- [Azure Developer CLI (`azd`) installed](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd?tabs=winget-windows%2Cbrew-mac%2Cscript-linux&pivots=os-windows)
 - Permissions to:
   - Create Resource Groups
   - Create Storage Accounts
@@ -74,23 +76,6 @@ azd env set AZURE_SUBSCRIPTION_ID <subscription-id>
 azd env set AZURE_LOCATION <azure-region>
 azd provision
 ```
-
-### 3. Upload Sample Files
-
-After deployment completes, upload all files from `sampleData/` to `default/raw`:
-
-```bash
-# Set this to the storage account deployed by azd.
-# If you set storageAccountName in main.bicepparam, use that value directly.
-az storage blob upload-batch \
-  --account-name <storage-account-name> \
-  --auth-mode login \
-  --destination default \
-  --destination-path raw \
-  --source sampleData
-```
-
-This uploads the four workshop CSV files into `default/raw/`.
 
 ---
 
